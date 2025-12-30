@@ -1,13 +1,12 @@
-// Mobile Menu Toggle
-const menuBtn = document.querySelector('.menu-btn');
-const navLinks = document.querySelector('.nav-links');
+// --- MOBILE MENU TOGGLE ---
+const menuIcon = document.querySelector('.menu-icon');
+const navbar = document.querySelector('.navbar');
 
-menuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    
-    // Toggle Icon between Bars and Times (X)
-    const icon = menuBtn.querySelector('i');
-    if (navLinks.classList.contains('active')) {
+menuIcon.addEventListener('click', () => {
+    navbar.classList.toggle('active');
+    // Change icon from bars to times (X)
+    const icon = menuIcon.querySelector('i');
+    if (navbar.classList.contains('active')) {
         icon.classList.remove('fa-bars');
         icon.classList.add('fa-times');
     } else {
@@ -16,39 +15,37 @@ menuBtn.addEventListener('click', () => {
     }
 });
 
-// Typewriter Effect
-const texts = ["Web Developer", "React Native Expert", "Software Engineer"];
-let count = 0;
-let index = 0;
-let currentText = "";
-let letter = "";
+// --- SCROLL REVEAL ANIMATION ---
+const observerOptions = {
+    threshold: 0.2 // Trigger when 20% of the element is visible
+};
 
-(function type() {
-    if (count === texts.length) {
-        count = 0;
-    }
-    currentText = texts[count];
-    letter = currentText.slice(0, ++index);
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, observerOptions);
 
-    document.querySelector(".typewriter").textContent = letter;
+const hiddenElements = document.querySelectorAll('.hidden');
+hiddenElements.forEach((el) => observer.observe(el));
 
-    if (letter.length === currentText.length) {
-        count++;
-        index = 0;
-        setTimeout(type, 2000); // Wait 2 seconds before typing next word
-    } else {
-        setTimeout(type, 100);
-    }
-})();
+// --- TABS (Experience Section) ---
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
 
-// Smooth Scroll for Navigation Links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        navLinks.classList.remove('active'); // Close mobile menu on click
-        
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
+tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Remove active class from all buttons and contents
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        // Add active class to clicked button
+        btn.classList.add('active');
+
+        // Show corresponding content
+        const target = document.querySelector(btn.dataset.target);
+        target.classList.add('active');
     });
 });
